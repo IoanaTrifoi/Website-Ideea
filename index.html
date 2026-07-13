@@ -97,6 +97,7 @@
             <button class="variant-btn" data-main="3" data-file="3.html" role="tab" aria-selected="false">Main 3</button>
             <button class="variant-btn" data-main="4" data-file="4.html" role="tab" aria-selected="false">Main 4</button>
             <button class="variant-btn" data-main="5" data-file="5.html" role="tab" aria-selected="false">Main 5</button>
+            <button class="variant-btn" data-main="6" data-file="6.html" role="tab" aria-selected="false">Main 6</button>
         </div>
         <span class="variant-label" id="variant-desc">Brutalist / Dark Aurora</span>
     </div>
@@ -109,7 +110,8 @@
             2: { file: '2.html', label: 'Dark Glassmorphism (vollständig)' },
             3: { file: '3.html', label: 'Dark Glassmorphism (sauber)' },
             4: { file: '4.html', label: 'Light Petrol / Orange' },
-            5: { file: '5.html', label: 'Dark Glassmorphism (kompakt)' }
+            5: { file: '5.html', label: 'Modern Landing Page (Figma-Stil)' },
+            6: { file: '6.html', label: 'Figma Grid — Navy & Grün' }
         };
 
         const frame = document.getElementById('preview-frame');
@@ -135,7 +137,7 @@
         }
 
         function getInitialVariant() {
-            const hash = location.hash.match(/^#main-(\d)$/);
+            const hash = location.hash.match(/^#main-([1-6])$/);
             if (hash && VARIANTS[hash[1]]) return hash[1];
 
             const stored = localStorage.getItem(STORAGE_KEY);
@@ -149,7 +151,7 @@
         });
 
         window.addEventListener('hashchange', () => {
-            const hash = location.hash.match(/^#main-(\d)$/);
+            const hash = location.hash.match(/^#main-([1-6])$/);
             if (hash && VARIANTS[hash[1]]) selectVariant(hash[1]);
         });
 
