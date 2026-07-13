@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kfz-Meisterbetrieb Schütte | Design-Varianten</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+            background: #1a1a1a;
+            color: #e0e0e0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .variant-bar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 20px;
+            background: #2a2a2a;
+            border-bottom: 1px solid #444;
+            flex-shrink: 0;
+            flex-wrap: wrap;
+        }
+
+        .variant-bar h1 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #aaa;
+            margin-right: 8px;
+            white-space: nowrap;
+        }
+
+        .variant-buttons {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .variant-btn {
+            padding: 6px 14px;
+            border: 1px solid #555;
+            border-radius: 6px;
+            background: #333;
+            color: #ccc;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: background 0.15s, border-color 0.15s, color 0.15s;
+            white-space: nowrap;
+        }
+
+        .variant-btn:hover {
+            background: #444;
+            border-color: #777;
+            color: #fff;
+        }
+
+        .variant-btn.active {
+            background: #0E3A43;
+            border-color: #1E7E8C;
+            color: #fff;
+        }
+
+        .variant-label {
+            font-size: 0.75rem;
+            color: #888;
+            margin-left: auto;
+            white-space: nowrap;
+        }
+
+        #preview-frame {
+            flex: 1;
+            width: 100%;
+            border: none;
+            background: #fff;
+        }
+
+        @media (max-width: 640px) {
+            .variant-bar { padding: 8px 12px; gap: 8px; }
+            .variant-bar h1 { font-size: 0.85rem; }
+            .variant-btn { padding: 5px 10px; font-size: 0.8rem; }
+            .variant-label { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="variant-bar">
+        <h1>Schütte — Varianten</h1>
+        <div class="variant-buttons" role="tablist" aria-label="Design-Varianten">
+            <button class="variant-btn active" data-main="1" data-file="1.html" role="tab" aria-selected="true">Main 1</button>
+            <button class="variant-btn" data-main="2" data-file="2.html" role="tab" aria-selected="false">Main 2</button>
+            <button class="variant-btn" data-main="3" data-file="3.html" role="tab" aria-selected="false">Main 3</button>
+            <button class="variant-btn" data-main="4" data-file="4.html" role="tab" aria-selected="false">Main 4</button>
+            <button class="variant-btn" data-main="5" data-file="5.html" role="tab" aria-selected="false">Main 5</button>
+        </div>
+        <span class="variant-label" id="variant-desc">Brutalist / Dark Aurora</span>
+    </div>
+
+    <iframe id="preview-frame" src="1.html" title="Website-Vorschau"></iframe>
+
+    <script>
+        const VARIANTS = {
+            1: { file: '1.html', label: 'Brutalist / Dark Aurora' },
+            2: { file: '2.html', label: 'Dark Glassmorphism (vollständig)' },
+            3: { file: '3.html', label: 'Dark Glassmorphism (sauber)' },
+            4: { file: '4.html', label: 'Light Petrol / Orange' },
+            5: { file: '5.html', label: 'Dark Glassmorphism (kompakt)' }
+        };
+
+        const frame = document.getElementById('preview-frame');
+        const desc = document.getElementById('variant-desc');
+        const buttons = document.querySelectorAll('.variant-btn');
+        const STORAGE_KEY = 'schuette-main-variant';
+
+        function selectVariant(num) {
+            const v = VARIANTS[num];
+            if (!v) return;
+
+            frame.src = v.file;
+            desc.textContent = v.label;
+
+            buttons.forEach(btn => {
+                const active = btn.dataset.main === String(num);
+                btn.classList.toggle('active', active);
+                btn.setAttribute('aria-selected', active);
+            });
+
+            localStorage.setItem(STORAGE_KEY, String(num));
+            history.replaceState(null, '', '#main-' + num);
+        }
+
+        function getInitialVariant() {
+            const hash = location.hash.match(/^#main-(\d)$/);
+            if (hash && VARIANTS[hash[1]]) return hash[1];
+
+            const stored = localStorage.getItem(STORAGE_KEY);
+            if (stored && VARIANTS[stored]) return stored;
+
+            return '1';
+        }
+
+        buttons.forEach(btn => {
+            btn.addEventListener('click', () => selectVariant(btn.dataset.main));
+        });
+
+        window.addEventListener('hashchange', () => {
+            const hash = location.hash.match(/^#main-(\d)$/);
+            if (hash && VARIANTS[hash[1]]) selectVariant(hash[1]);
+        });
+
+        selectVariant(getInitialVariant());
+    </script>
+</body>
+</html>

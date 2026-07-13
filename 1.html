@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schütte | Kfz-Meisterbetrieb Aurich</title>
+<!-- Tipografie Brutalistă - Inter -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #1A1D1E; /* Neutral/900 */
+    --white: #FFFFFF; /* Neutral/0 */
+    --gray-light: #F2F4F5; /* Neutral/100 */
+    --petrol-dark: #0E3A43; /* Brand/Petrol-900 */
+    --petrol-glow: #1E7E8C; /* Brand/Petrol-500 */
+    --signal-orange: #E8641A; /* Brand/Orange-600 */
+    --whatsapp: #25D366; /* */
+  }
+
+  * { box-sizing: border-box; }
+  
+  body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background-color: var(--white);
+    color: var(--black);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, h4 { margin: 0; line-height: 1.2; text-transform: uppercase; }
+  a { text-decoration: none; color: inherit; }
+  p { margin: 0 0 1rem 0; }
+
+  /* =========================================
+     0. NAVBAR (Simplu, brutalist)
+     ========================================= */
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    background: var(--white);
+    border-bottom: 3px solid var(--black);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-logo { font-size: 1.8rem; font-weight: 900; letter-spacing: -1px; }
+  .nav-links { display: flex; gap: 30px; font-weight: 800; }
+  .nav-links a:hover { color: var(--signal-orange); }
+
+  /* =========================================
+     1. HERO SECTION (Z-Layout & Dark Aurora)
+     ========================================= */
+  .hero-section {
+    position: relative;
+    background-color: var(--black);
+    color: var(--white);
+    min-height: 85vh;
+    padding: 60px 5%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .aurora-orb {
+    position: absolute;
+    width: 70vw;
+    height: 70vw;
+    background: radial-gradient(circle, rgba(30,126,140,0.5) 0%, rgba(14,58,67,0) 60%);
+    top: -20%;
+    left: 15%;
+    z-index: 0;
+    filter: blur(80px);
+    animation: pulseGlow 8s infinite alternate;
+  }
+
+  @keyframes pulseGlow {
+    0% { transform: scale(1) translate(0, 0); opacity: 0.6; }
+    100% { transform: scale(1.1) translate(30px, 30px); opacity: 1; }
+  }
+
+  .hero-content { position: relative; z-index: 1; max-width: 900px; }
+
+  .hero-title { font-size: clamp(3rem, 6vw, 5.5rem); font-weight: 900; margin-bottom: 20px; letter-spacing: -0.03em; }
+  .hero-subtitle { font-size: 1.25rem; font-weight: 400; margin-bottom: 40px; color: #C7CDCF; max-width: 700px; margin: 0 auto 40px; }
+
+  /* Bbutoane Brutaliste */
+  .cta-container { display: flex; gap: 20px; justify-content: center; margin-bottom: 60px; flex-wrap: wrap; }
+  
+  .btn-brutal {
+    font-size: 1rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    padding: 20px 40px;
+    border: 3px solid var(--white);
+    position: relative;
+    transition: all 0.3s ease;
+    overflow: hidden;
+    color: var(--white);
+    background: transparent;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .btn-primary { background-color: var(--signal-orange); border-color: var(--signal-orange); }
+  .btn-whatsapp { color: var(--whatsapp); border-color: var(--whatsapp); }
+
+  .btn-brutal:hover { transform: translate(-5px, -5px); box-shadow: 5px 5px 0px var(--white); }
+
+  /* Glass Badges (Art Deco Cut) */
+  .social-proof-container { position: relative; z-index: 1; display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+  .glass-badge {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 15px 25px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  }
+  .star-color { color: var(--signal-orange); font-size: 1.2rem; }
+
+  /* =========================================
+     2. SYMPTOMS & LEISTUNGEN (Asymmetric)
+     ========================================= */
+  .symptoms-section { background-color: var(--white); padding: 100px 5%; }
+  
+  .section-header { margin-bottom: 60px; border-bottom: 4px solid var(--black); padding-bottom: 20px; display: inline-block; }
+  .section-title { font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 900; letter-spacing: -0.02em; }
+  .section-desc { font-size: 1.2rem; max-width: 700px; margin-top: 20px; font-weight: 600; }
+
+  .symptoms-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 30px; }
+  .symptoms-grid .card:nth-child(even) { transform: translateY(40px); }
+
+  .card {
+    background: var(--white);
+    border: 3px solid var(--black);
+    padding: 30px;
+    position: relative;
+    transition: all 0.4s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 320px;
+  }
+
+  /* Art Deco Inner Frame */
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 10px; left: 10px; right: 10px; bottom: 10px;
+    border: 1px solid rgba(26, 29, 30, 0.1);
+    pointer-events: none;
+  }
+
+  .card:hover {
+    transform: translateY(-10px) !important;
+    border-color: var(--petrol-glow);
+    box-shadow: 0 15px 40px rgba(30, 126, 140, 0.3), 10px 10px 0px var(--black);
+  }
+
+  .card-icon { font-size: 2.5rem; margin-bottom: 20px; }
+  .card-title { font-size: 1.2rem; font-weight: 800; margin-bottom: 15px; }
+  .card-text { font-size: 0.95rem; line-height: 1.5; margin-bottom: 25px; color: #3F4547; flex-grow: 1; }
+  
+  .card-cta {
+    font-weight: 800;
+    color: var(--black);
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    padding: 10px 15px;
+    border: 2px solid var(--black);
+    align-self: flex-start;
+    transition: all 0.3s;
+    background: var(--white);
+    position: relative;
+    overflow: hidden;
+    z-index: 2;
+  }
+  /* Animație buton hover (umplere de jos în sus) */
+  .card-cta::after {
+    content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 0;
+    background: var(--signal-orange); z-index: -1; transition: height 0.3s ease;
+  }
+  .card:hover .card-cta { color: var(--white); border-color: var(--signal-orange); }
+  .card:hover .card-cta::after { height: 100%; }
+
+  /* =========================================
+     3. ÜBER UNS (F-Pattern Layout)
+     ========================================= */
+  .about-section {
+    background-color: var(--gray-light);
+    padding: 100px 5%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: flex-start;
+  }
+  @media (max-width: 900px) { .about-section { grid-template-columns: 1fr; } }
+
+  .about-left { position: sticky; top: 120px; }
+  .about-left h2 { font-size: clamp(2.5rem, 4vw, 3.5rem); border-left: 10px solid var(--signal-orange); padding-left: 20px; }
+  
+  .about-right { display: flex; flex-direction: column; gap: 40px; }
+  .about-right p { font-size: 1.2rem; font-weight: 600; }
+  
+  .value-item {
+    border-top: 2px solid var(--black);
+    padding-top: 15px;
+  }
+  .value-item h4 { font-size: 1.4rem; color: var(--petrol-dark); margin-bottom: 10px; }
+
+  /* =========================================
+     4. FAQ (Brutalist Accordions)
+     ========================================= */
+  .faq-section { background-color: var(--white); padding: 100px 5%; max-width: 1000px; margin: 0 auto; }
+  
+  details {
+    border: 3px solid var(--black);
+    margin-bottom: 15px;
+    background: var(--white);
+    transition: all 0.3s ease;
+  }
+  details:hover { border-color: var(--petrol-glow); box-shadow: 5px 5px 0px var(--black); }
+  
+  summary {
+    font-size: 1.2rem;
+    font-weight: 800;
+    padding: 20px;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  summary::-webkit-details-marker { display: none; }
+  
+  /* Art Deco Chevron */
+  summary::after {
+    content: '';
+    width: 15px; height: 15px;
+    border-right: 3px solid var(--black);
+    border-bottom: 3px solid var(--black);
+    transform: rotate(45deg);
+    transition: transform 0.3s ease;
+  }
+  details[open] summary::after { transform: rotate(225deg); }
+  
+  .faq-content { padding: 0 20px 20px; font-size: 1rem; color: #3F4547; border-top: 1px solid rgba(26,29,30,0.1); margin-top: 10px; padding-top: 15px; }
+
+  /* =========================================
+     5. FINAL CTA (Creative + Art Deco Frame)
+     ========================================= */
+  .final-cta {
+    background-color: var(--petrol-dark);
+    color: var(--white);
+    padding: 120px 5%;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .aurora-orb-bottom {
+    position: absolute; width: 50vw; height: 50vw;
+    background: radial-gradient(circle, rgba(232,100,26,0.3) 0%, rgba(14,58,67,0) 70%);
+    bottom: -20%; right: -10%; z-index: 0; filter: blur(60px);
+    animation: pulseGlow 6s infinite alternate-reverse;
+  }
+
+  .cta-box {
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+    margin: 0 auto;
+    border: 2px solid rgba(255,255,255,0.1);
+    padding: 60px 40px;
+    /* Art Deco Frame */
+    clip-path: polygon(20px 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%, 0 20px);
+    background: rgba(26,29,30,0.4);
+    backdrop-filter: blur(10px);
+  }
+
+  .final-title { font-size: clamp(2rem, 4vw, 3.5rem); margin-bottom: 20px; }
+  
+  .btn-creative {
+    margin-top: 30px;
+    background: var(--whatsapp);
+    color: var(--black);
+    border: none;
+    font-size: 1.2rem;
+    font-weight: 900;
+    padding: 20px 50px;
+    text-transform: uppercase;
+    position: relative;
+    cursor: pointer;
+    transition: all 0.3s;
+    clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  }
+  
+  /* Animație subtilă de lumină pe buton */
+  .btn-creative::before {
+    content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+    animation: shine 3s infinite;
+  }
+  @keyframes shine { 100% { left: 200%; } }
+  .btn-creative:hover { transform: scale(1.05); box-shadow: 0 0 30px rgba(37, 211, 102, 0.5); }
+
+</style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="nav-logo">SCHÜTTE</div>
+    <div class="nav-links">
+      <a href="#">Startseite</a>
+      <a href="#">Leistungen</a>
+      <a href="#">Kontakt</a>
+    </div>
+  </nav>
+
+  <!-- 1. HERO SECTION -->
+  <section class="hero-section">
+    <div class="aurora-orb"></div>
+    <div class="hero-content">
+      <div style="font-weight: 800; color: var(--petrol-glow); letter-spacing: 2px; margin-bottom: 20px;">KFZ-MEISTERBETRIEB IN SANDHORST</div>
+      <h1 class="hero-title">Ihre Werkstatt in Aurich — persönlich, ehrlich.</h1>
+      <p class="hero-subtitle">Alle Marken, faire Festpreise und ein Team, das Ihr Auto behandelt, als wär's das eigene.</p>
+      
+      <div class="cta-container">
+        <a href="#" class="btn-brutal btn-primary">Termin anfragen</a>
+        <a href="https://wa.me/494172777" class="btn-brutal btn-whatsapp">Per WhatsApp schreiben</a>
+      </div>
+
+      <div class="social-proof-container">
+        <div class="glass-badge"><span class="star-color">★</span> 4,8 bei Google · 93 Bewertungen</div>
+        <div class="glass-badge">Meisterbetrieb der Kfz-Innung</div>
+        <div class="glass-badge">Ausbildungsbetrieb</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. SYMPTOMS SECTION -->
+  <section class="symptoms-section">
+    <div class="section-header">
+      <h2 class="section-title">Was will Ihr Auto<br>Ihnen sagen?</h2>
+      <p class="section-desc">Klicken Sie auf das, was Sie gerade erleben, und wir sagen Ihnen ehrlich, was dahintersteckt. Kein Fachchinesisch, kein erhobener Zeigefinger.</p>
+    </div>
+
+    <div class="symptoms-grid">
+      <!-- Card 1 -->
+      <div class="card">
+        <div class="card-icon">🔆</div>
+        <h3 class="card-title">„Da leuchtet was im Cockpit — und ich weiß nicht, was.“</h3>
+        <p class="card-text">Wir lesen den Fehlerspeicher aus und sagen Ihnen in Klartext, was Sache ist.</p>
+        <a href="#" class="card-cta">Warnleuchte checken lassen</a>
+      </div>
+      <!-- Card 2 -->
+      <div class="card">
+        <div class="card-icon">🔊</div>
+        <h3 class="card-title">„Da ist so ein Geräusch, das vorher nicht war.“</h3>
+        <p class="card-text">Ein Schleifen, Klackern oder Quietschen. Solche Geräusche sind fast immer ein frühes Warnsignal.</p>
+        <a href="#" class="card-cta">Geräusch beschreiben</a>
+      </div>
+      <!-- Card 3 -->
+      <div class="card">
+        <div class="card-icon">↔️</div>
+        <h3 class="card-title">„Mein Auto zieht beim Fahren zur Seite.“</h3>
+        <p class="card-text">Sie halten das Lenkrad gerade, aber der Wagen will nach links oder rechts. Das kostet Reifen und Sprit.</p>
+        <a href="#" class="card-cta">Spur prüfen lassen</a>
+      </div>
+      <!-- Card 4 -->
+      <div class="card">
+        <div class="card-icon">🛑</div>
+        <h3 class="card-title">„Beim Bremsen quietscht oder rubbelt es.“</h3>
+        <p class="card-text">Sicherheit ist hier keine Frage des Geldbeutels. Verschlissene Beläge werden schnell teuer, wenn man wartet.</p>
+        <a href="#" class="card-cta">Bremsen-Check vereinbaren</a>
+      </div>
+      <!-- Card 5 -->
+      <div class="card">
+        <div class="card-icon">❄️</div>
+        <h3 class="card-title">„Die Klimaanlage kühlt nicht mehr richtig.“</h3>
+        <p class="card-text">Meistens fehlt einfach Kältemittel oder der Filter ist alt — beides schnell erledigt.</p>
+        <a href="#" class="card-cta">Klimaservice buchen</a>
+      </div>
+      <!-- Card 6 -->
+      <div class="card">
+        <div class="card-icon">📋</div>
+        <h3 class="card-title">„Mein TÜV ist fällig — und ich schiebe es vor mir her.“</h3>
+        <p class="card-text">Bei uns gibt's keine bösen Überraschungen — wir prüfen vorab und machen HU & AU direkt bei uns fertig.</p>
+        <a href="#" class="card-cta">TÜV-Termin sichern</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. ÜBER UNS (F-Pattern) -->
+  <section class="about-section">
+    <div class="about-left">
+      <h2>Aus Sandhorst.<br>Für Aurich.<br>Seit Generationen.</h2>
+    </div>
+    <div class="about-right">
+      <p>Angefangen hat alles mit Hinrich Schütte — einem Mann, der wusste, dass ein Handschlag zählt und gute Arbeit sich herumspricht.</p>
+      <p>Heute führt Ralf Schütte den Meisterbetrieb weiter — mit demselben Grundsatz: Sag den Leuten ehrlich, was Sache ist, mach gute Arbeit und nimm einen fairen Preis.</p>
+      
+      <div class="value-item">
+        <h4>Ehrlichkeit statt Verkaufsgespräch.</h4>
+        <p>Wir sind kein anonymer Konzern. Bei uns reden Sie direkt mit dem Meister.</p>
+      </div>
+      <div class="value-item">
+        <h4>Sorgfalt statt Schnellschuss.</h4>
+        <p>Als Ausbildungsbetrieb bilden wir den Nachwuchs zum Kfz-Mechatroniker aus.</p>
+      </div>
+      <div class="value-item">
+        <h4>Und ein echtes „Moin“.</h4>
+        <p>Wenn Sie zur Tür reinkommen, kennen wir Sie oft beim Namen — und Ihr Auto auch.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. FAQ SECTION -->
+  <section class="faq-section">
+    <div class="section-header" style="text-align: center; display: block; border-bottom: none; margin-bottom: 40px;">
+      <h2 class="section-title">Häufige Fragen</h2>
+    </div>
+
+    <details>
+      <summary>Verliere ich meine Herstellergarantie, wenn ich nicht zur Vertragswerkstatt gehe?</summary>
+      <div class="faq-content">Nein. Laut EU-Verordnung (GVO 461/2010) bleibt Ihre Herstellergarantie erhalten, solange wir nach Herstellervorgabe arbeiten, geeignete Qualitätsteile verwenden und alles sauber dokumentieren.</div>
+    </details>
+    <details>
+      <summary>Bekomme ich vorher einen Preis genannt?</summary>
+      <div class="faq-content">Ja. Sie erhalten vor Beginn einen klaren Kostenvoranschlag. Kommt beim Arbeiten etwas Unerwartetes dazu, rufen wir Sie an, bevor wir weitermachen. Keine versteckten Kosten.</div>
+    </details>
+    <details>
+      <summary>Was kostet der TÜV bei Ihnen?</summary>
+      <div class="faq-content">HU und AU führen wir zu transparenten Festpreisen durch. Wir prüfen Ihr Auto vorab, damit es beim Termin keine bösen Überraschungen gibt.</div>
+    </details>
+    <details>
+      <summary>Repariert ihr auch meine Automarke?</summary>
+      <div class="faq-content">Ja. Als freie Werkstatt betreuen wir alle Marken und Modelle — vom Kleinwagen über den SUV bis zum Transporter.</div>
+    </details>
+  </section>
+
+  <!-- 5. FINAL CTA -->
+  <section class="final-cta">
+    <div class="aurora-orb-bottom"></div>
+    <div class="cta-box">
+      <h2 class="final-title">Ihr Auto braucht Aufmerksamkeit?</h2>
+      <p style="font-size: 1.2rem;">Schreiben Sie uns — wir melden uns innerhalb eines Werktages.</p>
+      <button class="btn-creative" onclick="window.location.href='https://wa.me/494172777'">Jetzt per WhatsApp schreiben</button>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer style="background: var(--black); color: var(--gray-light); padding: 40px 5%; text-align: center; border-top: 1px solid rgba(255,255,255,0.1);">
+    <p style="font-weight: 800; font-size: 1.5rem; margin-bottom: 10px;">SCHÜTTE</p>
+    <p style="font-size: 0.9rem; color: #6B7378;">Kfz-Meisterbetrieb Schütte, Inh. Ralf Schütte · Daimlerstraße 2, 26607 Aurich-Sandhorst · 04941 72777</p>
+  </footer>
+
+</body>
+</html>

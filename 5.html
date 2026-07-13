@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kfz-Meisterbetrieb Schütte | Aurich</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        /* =========================================
+           1. DESIGN SYSTEM (Dark, Gray, Glass)
+           ========================================= */
+        :root {
+            --bg-color: #0a0a0a;
+            --surface-color: #141414;
+            --text-main: #e0e0e0;
+            --text-muted: #9e9e9e;
+            --accent-light: #ffffff;
+            --glass-bg: rgba(255, 255, 255, 0.04);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --glass-blur: blur(16px);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* =========================================
+           2. NAVBAR
+           ========================================= */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            z-index: 1000;
+            padding: 15px 0;
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: var(--accent-light);
+            text-transform: uppercase;
+        }
+
+        .logo span {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 400;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .nav-links a:hover { color: var(--accent-light); }
+
+        .btn-glass {
+            padding: 12px 24px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--accent-light);
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .btn-glass:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: var(--accent-light);
+            color: var(--bg-color);
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background: #cccccc;
+        }
+
+        /* =========================================
+           3. HERO SECTION (Video Background)
+           ========================================= */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding-top: 80px;
+        }
+
+        .hero-video {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            object-fit: cover;
+            z-index: -2;
+            opacity: 0.5;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(180deg, rgba(10,10,10,0.3) 0%, rgba(10,10,10,1) 100%);
+            z-index: -1;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 900px;
+            padding: 50px;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            color: var(--accent-light);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-ctas {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        /* =========================================
+           4. TRUST BAR
+           ========================================= */
+        .trust-bar {
+            padding: 40px 0;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .trust-grid {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        .trust-item {
+            flex: 1;
+            min-width: 200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* =========================================
+           5. BENEFITS SECTION
+           ========================================= */
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--accent-light);
+        }
+
+        .benefits { padding: 100px 0; }
+        
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .benefit-card {
+            padding: 40px 30px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .benefit-card:hover { transform: translateY(-5px); border-color: rgba(255,255,255,0.3); }
+        .benefit-card h3 { font-size: 1.5rem; margin-bottom: 15px; color: var(--accent-light); }
+        .benefit-card p { color: var(--text-muted); font-size: 0.95rem; }
+
+        /* =========================================
+           6. SYMPTOMS (Emotional Hook)
+           ========================================= */
+        .symptoms { padding: 100px 0; background: var(--surface-color); }
+        
+        .symptoms-desc {
+            text-align: center;
+            max-width: 700px;
+            margin: -30px auto 50px;
+            color: var(--text-muted);
+        }
+
+        .symptoms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .symptom-card {
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.3s;
+        }
+
+        .symptom-card:hover { background: rgba(255,255,255,0.08); }
+        .symptom-card h4 { font-size: 1.1rem; color: var(--accent-light); margin-bottom: 10px; }
+        .symptom-card p { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 20px; }
+        .symptom-card a { font-size: 0.85rem; font-weight: 600; color: #a0a0a0; text-decoration: underline; }
+        .symptom-card a:hover { color: var(--accent-light); }
+
+        /* =========================================
+           7. SERVICES SECTION
+           ========================================= */
+        .services { padding: 100px 0; }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .service-card {
+            position: relative;
+            height: 250px;
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            align-items: flex-end;
+            padding: 20px;
+            border: 1px solid var(--glass-border);
+        }
+
+        .service-card img {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            object-fit: cover;
+            z-index: -2;
+            transition: transform 0.5s;
+        }
+
+        .service-card .overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(0deg, rgba(10,10,10,0.9) 0%, rgba(10,10,10,0.2) 100%);
+            z-index: -1;
+        }
+
+        .service-card:hover img { transform: scale(1.05); }
+
+        .service-content h3 { font-size: 1.3rem; color: var(--accent-light); margin-bottom: 5px; }
+        .service-content p { font-size: 0.85rem; color: var(--text-muted); }
+
+        /* =========================================
+           8. ABOUT & FAQ
+           ========================================= */
+        .about-faq-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            padding: 100px 0;
+            background: var(--surface-color);
+        }
+
+        @media (max-width: 900px) { .about-faq-wrapper { grid-template-columns: 1fr; } }
+
+        .about-img {
+            width: 100%; height: 400px;
+            object-fit: cover;
+            border-radius: 16px;
+            border: 1px solid var(--glass-border);
+            margin-bottom: 30px;
+        }
+
+        details {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            margin-bottom: 10px;
+            overflow: hidden;
+        }
+
+        summary {
+            padding: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            color: var(--accent-light);
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        summary::after { content: '+'; font-size: 1.2rem; }
+        details[open] summary::after { content: '-'; }
+        
+        .faq-answer { padding: 0 20px 20px; color: var(--text-muted); font-size: 0.9rem; }
+
+        /* =========================================
+           9. FOOTER
+           ========================================= */
+        footer {
+            background: #050505;
+            padding: 80px 0 30px;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-col h4 { color: var(--accent-light); margin-bottom: 20px; font-size: 1.1rem; }
+        .footer-col p, .footer-col a { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 10px; display: block; }
+        .footer-col a:hover { color: var(--accent-light); }
+
+        .copyright { text-align: center; color: var(--text-muted); font-size: 0.8rem; border-top: 1px solid var(--glass-border); padding-top: 30px; }
+
+        .floating-whatsapp {
+            position: fixed;
+            bottom: 30px; right: 30px;
+            background: var(--accent-light);
+            color: var(--bg-color);
+            width: 60px; height: 60px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 800; font-size: 24px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            z-index: 1000;
+            transition: transform 0.3s;
+        }
+        .floating-whatsapp:hover { transform: scale(1.1); }
+
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                Schütte
+                <span>Kfz-Meisterbetrieb</span>
+            </a>
+            <div class="nav-links">
+                <a href="#">Leistungen</a>
+                <a href="#">Über uns</a>
+                <a href="#">FAQ</a>
+            </div>
+            <a href="#" class="btn-glass">Termin anfragen</a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="hero">
+        <!-- Automotive Video Background (Placeholder) -->
+        <video class="hero-video" autoplay loop muted playsinline>
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-car-engine-running-macro-shot-41716-large.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+
+        <div class="glass-panel hero-content">
+            <h1>Ihre Werkstatt in Aurich — persönlich, ehrlich, seit Generationen.</h1>
+            <p>Kfz-Meisterbetrieb in Sandhorst. Alle Marken, faire Festpreise und ein Team, das Ihr Auto behandelt, als wär's das eigene.</p>
+            <div class="hero-ctas">
+                <a href="#" class="btn-glass btn-primary">Termin anfragen</a>
+                <a href="https://wa.me/494172777" class="btn-glass">Per WhatsApp schreiben</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- TRUST BAR -->
+    <section class="trust-bar">
+        <div class="container trust-grid">
+            <div class="trust-item">
+                <span style="font-size: 1.5rem; color: #fff;">★ 4,8</span>
+                <span>bei Google · 93 Bewertungen</span>
+            </div>
+            <div class="trust-item">
+                <span style="font-size: 1.5rem; color: #fff;">🛡️</span>
+                <span>Meisterbetrieb der Kfz-Innung Ostfriesland</span>
+            </div>
+            <div class="trust-item">
+                <span style="font-size: 1.5rem; color: #fff;">🎓</span>
+                <span>Ausbildungsbetrieb seit Jahren</span>
+            </div>
+            <div class="trust-item">
+                <span style="font-size: 1.5rem; color: #fff;">✔️</span>
+                <span>Alle Marken — Ihre Herstellergarantie bleibt erhalten</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- BENEFITS -->
+    <section class="benefits container">
+        <div class="benefits-grid">
+            <div class="glass-panel benefit-card">
+                <h3>Meisterqualität, alle Marken</h3>
+                <p>Vom Kleinwagen bis zum Transporter: Wir warten und reparieren jede Marke nach Herstellervorgabe — mit der Sorgfalt eines Meisterbetriebs.</p>
+            </div>
+            <div class="glass-panel benefit-card">
+                <h3>Feste Preise, keine Überraschungen</h3>
+                <p>Sie bekommen vorab einen klaren Kostenvoranschlag. Was wir besprechen, gilt. Keine versteckten Kosten, kein Kleingedrucktes.</p>
+            </div>
+            <div class="glass-panel benefit-card">
+                <h3>Familienbetrieb, der zuhört</h3>
+                <p>Bei uns reden Sie direkt mit dem Meister — nicht mit einem Callcenter. Wir nehmen uns Zeit und erklären alles verständlich.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SYMPTOMS (Was will Ihr Auto Ihnen sagen?) -->
+    <section class="symptoms">
+        <div class="container">
+            <h2 class="section-title">Was will Ihr Auto Ihnen sagen?</h2>
+            <p class="symptoms-desc">Ihr Auto spricht mit Ihnen — mit Geräuschen, Lichtern und komischen Gefühlen beim Fahren. Wir übersetzen. Klicken Sie auf das, was Sie gerade erleben, und wir sagen Ihnen ehrlich, was dahintersteckt.</p>
+            
+            <div class="symptoms-grid">
+                <div class="glass-panel symptom-card">
+                    <h4>Da leuchtet was im Cockpit</h4>
+                    <p>Meistens ist es halb so wild — aber die Motorkontrollleuchte sollte man nie einfach ignorieren.</p>
+                    <a href="#">Warnleuchte checken lassen</a>
+                </div>
+                <div class="glass-panel symptom-card">
+                    <h4>Da ist so ein Geräusch</h4>
+                    <p>Ein Schleifen, Klackern oder Quietschen. Solche Geräusche sind fast immer ein frühes Warnsignal.</p>
+                    <a href="#">Geräusch beschreiben</a>
+                </div>
+                <div class="glass-panel symptom-card">
+                    <h4>Mein Auto zieht zur Seite</h4>
+                    <p>Das ist nicht nur nervig, sondern kostet Reifen und Sprit — und kann an der Spur oder am Fahrwerk liegen.</p>
+                    <a href="#">Spur prüfen lassen</a>
+                </div>
+                <div class="glass-panel symptom-card">
+                    <h4>Beim Bremsen quietscht es</h4>
+                    <p>Verschlissene Beläge oder Scheiben sind ein klassischer Fall, der schnell teuer wird, wenn man wartet.</p>
+                    <a href="#">Bremsen-Check vereinbaren</a>
+                </div>
+                <div class="glass-panel symptom-card">
+                    <h4>Klimaanlage kühlt nicht</h4>
+                    <p>Meistens fehlt einfach Kältemittel oder der Filter ist alt — beides schnell erledigt.</p>
+                    <a href="#">Klimaservice buchen</a>
+                </div>
+                <div class="glass-panel symptom-card">
+                    <h4>Motor ruckelt</h4>
+                    <p>Beim Anfahren zuckt es oder er nimmt kein Gas richtig an. Wir finden's raus, bevor's schlimmer wird.</p>
+                    <a href="#">Motordiagnose starten</a>
+                </div>
+                <div class="glass-panel symptom-card">
+                    <h4>Unter meinem Auto ist eine Pfütze</h4>
+                    <p>Flüssigkeitsverlust sollte man nie auf die lange Bank schieben, gerade beim Kühl- oder Bremssystem.</p>
+                    <a href="#">Foto per WhatsApp schicken</a>
+                </div>
+                <div class="glass-panel symptom-card">
+                    <h4>Mein TÜV ist fällig</h4>
+                    <p>Bei uns gibt's keine bösen Überraschungen — wir prüfen vorab und machen HU & AU direkt bei uns fertig.</p>
+                    <a href="#">TÜV-Termin sichern</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="services container">
+        <h2 class="section-title">Alles rund ums Auto — unter einem Dach</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="HU & AU">
+                <div class="overlay"></div>
+                <div class="service-content">
+                    <h3>HU & AU (TÜV)</h3>
+                    <p>Frischer TÜV ohne Stress. Wir bereiten Ihr Auto vor.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Inspektion">
+                <div class="overlay"></div>
+                <div class="service-content">
+                    <h3>Inspektion</h3>
+                    <p>Nach Herstellervorgabe — und Ihre Garantie bleibt erhalten (EU-GVO 461/2010).</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1600705722908-bab1e61c0b4d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Bremsen">
+                <div class="overlay"></div>
+                <div class="service-content">
+                    <h3>Bremsen</h3>
+                    <p>Wir prüfen Beläge, Scheiben und Flüssigkeit. Nur nötige Arbeiten.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1599256621730-535171e28e50?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Reifenservice">
+                <div class="overlay"></div>
+                <div class="service-content">
+                    <h3>Reifenservice</h3>
+                    <p>Reifenwechsel, Wuchten, Einlagern — schnell und sauber.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT & FAQ -->
+    <section class="about-faq-wrapper">
+        <div class="container" style="display: contents;">
+            <!-- About -->
+            <div class="about">
+                <img src="https://images.unsplash.com/photo-1517524008697-84bbe3c3fd98?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Werkstatt" class="about-img">
+                <h2 style="font-size: 2rem; color: var(--accent-light); margin-bottom: 20px;">Aus Sandhorst. Für Aurich. Seit Generationen.</h2>
+                <p style="color: var(--text-muted); margin-bottom: 15px;">Angefangen hat alles mit Hinrich Schütte — einem Mann, der wusste, dass ein Handschlag zählt und gute Arbeit sich herumspricht.</p>
+                <p style="color: var(--text-muted);">Heute führt Ralf Schütte den Betrieb in der Daimlerstraße weiter — mit demselben Anspruch: gute Arbeit, faire Preise, ein offenes Ohr.</p>
+                <a href="#" class="btn-glass" style="margin-top: 20px;">Lernen Sie uns kennen</a>
+            </div>
+
+            <!-- FAQ -->
+            <div class="faq">
+                <h2 style="font-size: 2rem; color: var(--accent-light); margin-bottom: 30px;">Häufige Fragen</h2>
+                
+                <details>
+                    <summary>Verliere ich meine Herstellergarantie?</summary>
+                    <div class="faq-answer">Nein. Laut EU-Verordnung (GVO 461/2010) bleibt Ihre Herstellergarantie erhalten, solange wir nach Herstellervorgabe arbeiten und alles sauber dokumentieren. Genau das tun wir.</div>
+                </details>
+                <details>
+                    <summary>Bekomme ich vorher einen Preis genannt?</summary>
+                    <div class="faq-answer">Ja. Sie erhalten vor Beginn einen klaren Kostenvoranschlag. Kommt beim Arbeiten etwas Unerwartetes dazu, rufen wir Sie an. Keine versteckten Kosten.</div>
+                </details>
+                <details>
+                    <summary>Wie lange dauert eine Reparatur?</summary>
+                    <div class="faq-answer">Bei der Terminvereinbarung sagen wir Ihnen ehrlich, mit welcher Dauer Sie rechnen können. Verzögert sich etwas, erfahren Sie es von uns.</div>
+                </details>
+                <details>
+                    <summary>Repariert ihr auch meine Automarke?</summary>
+                    <div class="faq-answer">Ja. Als freie Werkstatt betreuen wir alle Marken und Modelle — vom Kleinwagen über den SUV bis zum Transporter.</div>
+                </details>
+                <details>
+                    <summary>Kann ich per WhatsApp anfragen?</summary>
+                    <div class="faq-answer">Klar. Schicken Sie uns eine Nachricht oder ein Foto vom Problem. Oft können wir schon vorab einschätzen, worum es geht.</div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h4 style="font-size: 1.5rem; font-weight: 800; letter-spacing: 1px;">SCHÜTTE</h4>
+                <p>Kfz-Meisterbetrieb Schütte<br>Inh. Ralf Schütte</p>
+                <p>Daimlerstraße 2<br>26607 Aurich-Sandhorst</p>
+            </div>
+            <div class="footer-col">
+                <h4>Kontakt</h4>
+                <a href="tel:0494172777">☎ 04941 72777</a>
+                <a href="mailto:info@kfz-schuette-aurich.de">info@kfz-schuette-aurich.de</a>
+                <a href="https://wa.me/494172777" style="color: var(--accent-light);">WhatsApp Chat starten</a>
+            </div>
+            <div class="footer-col">
+                <h4>Öffnungszeiten</h4>
+                <p>Mo–Fr 8:00–17:00 Uhr</p>
+            </div>
+            <div class="footer-col">
+                <h4>Rechtliches</h4>
+                <a href="#">Impressum</a>
+                <a href="#">Datenschutz</a>
+            </div>
+        </div>
+        <div class="container copyright">
+            &copy; 2026 Kfz-Meisterbetrieb Schütte. Alle Rechte vorbehalten.
+        </div>
+    </footer>
+
+    <!-- FLOATING WHATSAPP -->
+    <a href="https://wa.me/494172777" class="floating-whatsapp" title="Per WhatsApp schreiben">💬</a>
+
+</body>
+</html>
